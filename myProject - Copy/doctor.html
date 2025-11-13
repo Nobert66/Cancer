@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI Connect - Doctor Dashboard</title>
+  <link rel="stylesheet" href="doctor.css" />
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header>
+    <div class="logo">🩺 MedAI Connect</div>
+
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+
+    <nav id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html" class="btn logout">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Doctor Dashboard</h1>
+      <p>View your patients' medical data, review AI analyses, and manage consultations.</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- Patient Selection -->
+    <section class="patient-selection">
+      <h2>👥 Select Patient</h2>
+      <select id="patientSelect">
+        <!-- Options populated by backend -->
+      </select>
+    </section>
+
+    <!-- Patient Profile -->
+    <section class="profile">
+      <h2>👤 Patient Profile</h2>
+      <div id="profileInfo">
+        <!-- Loaded dynamically -->
+      </div>
+    </section>
+
+    <!-- Medical History Section -->
+    <section class="medical-history">
+      <h2>📋 Medical History</h2>
+      <table id="historyTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Test Type</th>
+            <th>Result</th>
+            <th>Doctor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Populated by backend -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- AI Analysis Section -->
+    <section class="ai-results">
+      <h2>🔬 AI Analysis Results</h2>
+      <div id="aiResultsContainer">
+        <!-- Populated by backend -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 MedAI Connect | Built with ❤ by Nobert</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    // Mobile menu toggle
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => nav.classList.toggle('active'));
+
+    // Load patients for selection
+    async function loadPatients() {
+      try {
+        const res = await fetch('/api/doctor/patients'); // your backend endpoint
+        const patients = await res.json();
+        const select = document.getElementById('patientSelect');
+        select.innerHTML = patients.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+        if (patients.length) loadPatientData(patients[0].id);
+      } catch (err) {
+        console.error('Error loading patients:', err);
+      }
+    }
+
+    // Load selected patient's data
+    async function loadPatientData(patientId) {
+      try {
+        const [profileRes, historyRes, aiRes] = await Promise.all([
+          fetch(`/api/patient/${patientId}/profile`),
+          fetch(`/api/patient/${patientId}/history`),
+          fetch(`/api/patient/${patientId}/ai-results`)
+        ]);
+
+        const profile = await profileRes.json();
+        const history = await historyRes.json();
+        const aiResults = await aiRes.json();
+
+        // Populate profile
+        const profileDiv = document.getElementById('profileInfo');
+        profileDiv.innerHTML = `
+          <p><strong>Name:</strong> ${profile.name || ''}</p>
+          <p><strong>Email:</strong> ${profile.email || ''}</p>
+          <p><strong>Phone:</strong> ${profile.phone || ''}</p>
+        `;
+
+        // Populate medical history
+        const tbody = document.querySelector('#historyTable tbody');
+        tbody.innerHTML = history.map(r => `
+          <tr>
+            <td>${r.date}</td>
+            <td>${r.testType}</td>
+            <td>${r.result}</td>
+            <td>${r.doctor}</td>
+          </tr>
+        `).join('');
+
+        // Populate AI results
+        const aiDiv = document.getElementById('aiResultsContainer');
+        aiDiv.innerHTML = aiResults.map(r => `
+          <div class="ai-card">
+            <p><strong>Date:</strong> ${r.date}</p>
+            <p><strong>Analysis Result:</strong> ${r.result}</p>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Error loading patient data:', err);
+      }
+    }
+
+    // On patient select change
+    document.getElementById('patientSelect').addEventListener('change', (e) => {
+      loadPatientData(e.target.value);
+    });
+
+    // Initialize
+    loadPatients();
+  </script>
+</body>
+</html>

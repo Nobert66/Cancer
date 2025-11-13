@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI Connect - Patient Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">🩺 MedAI Connect</div>
+
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+
+    <nav id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html" class="btn logout">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Patient Dashboard</h1>
+      <p>Welcome! Manage your medical data, upload images for AI analysis, and track your health journey.</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- AI Upload Section -->
+    <section class="ai-upload">
+      <h2>🔬 Upload Medical Image for AI Detection</h2>
+      <form id="uploadForm">
+        <input type="file" id="medicalImage" accept="image/*" required />
+        <button type="submit" class="btn">Analyze</button>
+      </form>
+      <div id="aiResult"></div>
+    </section>
+
+    <!-- Medical History Section -->
+    <section class="medical-history">
+      <h2>📋 Medical History</h2>
+      <table id="historyTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Test Type</th>
+            <th>Result</th>
+            <th>Doctor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Backend will populate here -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="profile">
+      <h2>👤 My Profile</h2>
+      <div id="profileInfo">
+        <!-- Profile info loaded dynamically -->
+      </div>
+      <button class="btn" id="editProfileBtn">Edit Profile</button>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 MedAI Connect | Built with ❤ by Nobert</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    // Mobile menu toggle
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => nav.classList.toggle('active'));
+
+    // Load Profile Info
+    async function loadProfile() {
+      try {
+        const res = await fetch('/api/patient/profile');
+        const data = await res.json();
+        const profile = document.getElementById('profileInfo');
+        profile.innerHTML = `
+          <p><strong>Name:</strong> ${data.name || ''}</p>
+          <p><strong>Email:</strong> ${data.email || ''}</p>
+          <p><strong>Phone:</strong> ${data.phone || ''}</p>
+        `;
+      } catch (err) {
+        console.error('Error loading profile:', err);
+      }
+    }
+
+    // Load Medical History
+    async function loadMedicalHistory() {
+      try {
+        const res = await fetch('/api/patient/history');
+        const records = await res.json();
+        const tbody = document.querySelector('#historyTable tbody');
+        tbody.innerHTML = records.map(r => `
+          <tr>
+            <td>${r.date}</td>
+            <td>${r.testType}</td>
+            <td>${r.result}</td>
+            <td>${r.doctor}</td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        console.error('Error loading history:', err);
+      }
+    }
+
+    // AI Image Upload
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById("medicalImage");
+      const resultDiv = document.getElementById("aiResult");
+
+      if (!fileInput.files[0]) return;
+
+      const formData = new FormData();
+      formData.append("image", fileInput.files[0]);
+
+      resultDiv.innerText = "Analyzing image... please wait.";
+
+      try {
+        const res = await fetch('/api/patient/analyze', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        resultDiv.innerHTML = `<p><strong>AI Result:</strong> ${data.result}</p>`;
+      } catch (error) {
+        resultDiv.innerHTML = `<p style="color:red;">Error analyzing image.</p>`;
+      }
+    });
+
+    // Initialize dashboard
+    loadProfile();
+    loadMedicalHistory();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f8f9fc;
+  color: #222;
+  overflow-x: hidden;
+}
+
+/* Header / Navbar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  background: #0d47a1;
+  color: white;
+  position: relative;
+}
+
+header .logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Navigation Links */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+nav a:hover,
+nav a.active {
+  text-decoration: underline;
+}
+
+/* Buttons */
+.btn {
+  background: #64b5f6;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #42a5f5;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 80px 10%;
+  background: linear-gradient(120deg, #e3f2fd, #bbdefb);
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  color: #0d47a1;
+}
+
+.hero p {
+  margin: 15px 0 25px;
+  color: #333;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-group .btn {
+  margin: 5px;
+}
+
+/* Features Section */
+.features {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 60px 10%;
+  gap: 20px;
+}
+
+.feature {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 25px;
+  width: 280px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+}
+
+.feature h3 {
+  color: #0d47a1;
+  margin-bottom: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #0d47a1;
+  color: white;
+  margin-top: 40px;
+}
+
+/* ---- Responsive Design ---- */
+
+/* Hide nav on mobile */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  nav {
+    display: none;
+    flex-direction: column;
+    background: #1565c0;
+    position: absolute;
+    top: 60px;
+    right: 5%;
+    width: 200px;
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  nav a {
+    margin: 10px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .features {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+
+// Partient Dashboard
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f8f9fc;
+  color: #222;
+  overflow-x: hidden;
+}
+
+/* Header / Navbar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  background: #0d47a1;
+  color: white;
+  position: relative;
+}
+
+header .logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.btn {
+  background: #64b5f6;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #42a5f5;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 70px 10%;
+  background: linear-gradient(120deg, #e3f2fd, #bbdefb);
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  color: #0d47a1;
+}
+
+.hero p {
+  margin-top: 15px;
+  color: #333;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Section Containers */
+.ai-upload, .medical-history, .profile {
+  background: white;
+  margin: 40px auto;
+  padding: 30px;
+  width: 85%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.ai-upload h2, .medical-history h2, .profile h2 {
+  color: #0d47a1;
+  margin-bottom: 15px;
+}
+
+/* Upload Section */
+#uploadForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#aiResult {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* Table Styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #e3f2fd;
+  color: #0d47a1;
+}
+
+/* Profile Section */
+#profileInfo p {
+  margin-bottom: 8px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #0d47a1;
+  color: white;
+  margin-top: 40px;
+}
+
+/* Responsive Design */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  nav {
+    display: none;
+    flex-direction: column;
+    background: #1565c0;
+    position: absolute;
+    top: 60px;
+    right: 5%;
+    width: 200px;
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  nav a {
+    margin: 10px 0;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .ai-upload, .medical-history, .profile {
+    width: 95%;
+    padding: 20px;
+  }
+}

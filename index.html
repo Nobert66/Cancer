@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAI Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header>
+    <div class="logo">🩺 MedAI Connect</div>
+
+    <!-- Hamburger Menu for Mobile -->
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+
+    <nav id="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="./login.html" class="btn">Login</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>AI-Powered Cancer Detection & Healthcare Connection</h1>
+      <p>Connecting Patients, Doctors, and Insurance Providers through intelligent healthcare technology.</p>
+      <div class="btn-group">
+        <a href="login.html" class="btn">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="feature">
+      <h3>🔬 AI Cancer Detection</h3>
+      <p>Upload medical images and get instant AI-based analysis to assist diagnosis.</p>
+    </div>
+    <div class="feature">
+      <h3>👨‍⚕ Doctor-Patient Link</h3>
+      <p>Connect doctors and patients securely for faster consultation and follow-up.</p>
+    </div>
+    <div class="feature">
+      <h3>🏦 Insurance Integration</h3>
+      <p>Streamlined claims and approvals with connected insurance companies.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 MedAI Connect | Built with ❤ by Nobert</p>
+  </footer>
+
+  <!-- Mobile Menu Script -->
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.style.display = navLinks.style.display === "flex" ? "none" : "flex";
+    });
+  </script>
+</body>
+</html>

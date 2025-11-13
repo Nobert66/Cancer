@@ -1,0 +1,177 @@
+/* Reset and base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f8f9fc;
+  color: #222;
+  overflow-x: hidden;
+}
+
+/* Header / Navbar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  background: #0d47a1;
+  color: white;
+  position: relative;
+}
+
+header .logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+.btn {
+  background: #64b5f6;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: white;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #42a5f5;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 70px 10%;
+  background: linear-gradient(120deg, #e3f2fd, #bbdefb);
+}
+
+.hero h1 {
+  font-size: 2rem;
+  color: #0d47a1;
+}
+
+.hero p {
+  margin-top: 15px;
+  color: #333;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Sections */
+.patient-selection, .profile, .medical-history, .ai-results, .claims {
+  background: white;
+  margin: 30px auto;
+  padding: 30px;
+  width: 85%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.patient-selection h2, .profile h2, .medical-history h2, .ai-results h2, .claims h2 {
+  color: #0d47a1;
+  margin-bottom: 15px;
+}
+
+/* Select input */
+#patientSelect {
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #e3f2fd;
+  color: #0d47a1;
+}
+
+/* Cards */
+.ai-card, .claim-card {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: #f0f4f8;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #0d47a1;
+  color: white;
+  margin-top: 40px;
+}
+
+/* Responsive */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  nav {
+    display: none;
+    flex-direction: column;
+    background: #1565c0;
+    position: absolute;
+    top: 60px;
+    right: 5%;
+    width: 200px;
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .patient-selection, .profile, .medical-history, .ai-results, .claims {
+    width: 95%;
+    padding: 20px;
+  }
+}
+

@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f6f6f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    margin: 0;
+}
+
+h1 {
+    font-weight: bold;
+    margin: 0;
+}
+
+h2 {
+    text-align: center;
+}
+
+p {
+    font-size: 14px;
+    font-weight: 100;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    margin: 20px 0 30px;
+}
+
+span {
+    font-size: 12px;
+}
+
+a {
+    color: #333;
+    font-size: 14px;
+    text-decoration: none;
+    margin: 15px 0;
+}
+
+button {
+    border-radius: 20px;
+    border: 1px solid #1a73e8; /* Blue button color */
+    background-color: #1a73e8;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 12px 45px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: transform 80ms ease-in;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:focus {
+    outline: none;
+}
+
+button.ghost {
+    background-color: transparent;
+    border-color: #ffffff;
+}
+
+form {
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 50px;
+    height: 100%;
+    text-align: center;
+}
+
+input {
+    background-color: #eee;
+    border: none;
+    padding: 12px 15px;
+    margin: 8px 0;
+    width: 100%;
+}
+
+/* --- Container Setup --- */
+.container {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+    position: relative;
+    overflow: hidden;
+    width: 768px;
+    max-width: 100%;
+    min-height: 480px;
+}
+
+.form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transition: all 0.6s ease-in-out;
+}
+
+.log-in-container {
+    left: 0;
+    width: 50%;
+    z-index: 2;
+}
+
+.container.right-panel-active .log-in-container {
+    /* Moves Log In form out of view */
+    transform: translateX(100%);
+}
+
+.sign-up-container {
+    left: 0;
+    width: 50%;
+    opacity: 0;
+    z-index: 1;
+}
+
+.container.right-panel-active .sign-up-container {
+    /* Moves Sign Up form into view and makes it visible */
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    /* Optional: Delay transition to ensure Log In form is already moved */
+    animation: show 0.6s;
+}
+
+@keyframes show {
+    0%, 49.99% {
+        opacity: 0;
+        z-index: 1;
+    }
+    50%, 100% {
+        opacity: 1;
+        z-index: 5;
+    }
+}
+
+
+/* --- Overlay Styles (The moving/color changing part) --- */
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.6s ease-in-out;
+    z-index: 100;
+}
+
+.container.right-panel-active .overlay-container {
+    /* Shifts the overlay container to the left */
+    transform: translateX(-100%);
+}
+
+.overlay {
+    background: linear-gradient(to right, #1a73e8, #609df8); /* Blue gradient as seen in image */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 0 0;
+    color: #ffffff;
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+.container.right-panel-active .overlay {
+    /* Shifts the background image to reveal the right panel text */
+    transform: translateX(50%);
+}
+
+.overlay-panel {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    transform: translateX(0);
+    transition: transform 0.6s ease-in-out;
+}
+
+.overlay-left {
+    transform: translateX(-20%);
+}
+
+.container.right-panel-active .overlay-left {
+    /* Slides the "Welcome Back!" text fully into view */
+    transform: translateX(0);
+}
+
+.overlay-right {
+    right: 0;
+    transform: translateX(0);
+}
+
+.container.right-panel-active .overlay-right {
+    /* Slides the "Hello, Friend!" text out of view */
+    transform: translateX(20%);
+}
+
+/* Social icons styling */
+.social-container {
+    margin: 20px 0;
+}
+
+.social-container a {
+    border: 1px solid #dddddd;
+    border-radius: 100%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 5px;
+    height: 50px;
+    width: 50px;
+    transition: background-color 0.3s;
+   
+}
+
+.social-container a:hover {
+    background-color: #1a73e8;
+    color: #ffffff;
+}
+
+span{
+    margin-top: 30px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: medium;
+    font-weight: bold;
+}
+
+.continue{
+    margin-top: 25px;
+
+}
+
+@keyframes pulse-color {
+    0% {
+        color: #070606; 
+        transform: scale(1);
+    }
+    50% {
+        color: #ff0b17; 
+        transform: scale(1.02); 
+    }
+    100% {
+        color: #000000;
+        transform: scale(1);
+    }
+}
+
+
+#forgot a{
+    
+    animation: pulse-color 3s ease-in-out infinite;
+    /* Ensure the link can transform */
+    display: inline-block; 
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Optional: Keep the original hover style for when the user interacts with it */
+ #forgot a:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+
+/* --- Role dropdown styling --- */
+#role {
+    background-color: #eee; /* Same as input fields */
+    border: none;
+    padding: 12px 15px;
+    margin: 8px 0;
+    width: 100%;
+    font-size: 14px;
+    border-radius: 4px;
+    appearance: none; /* Removes default arrow styling for consistency */
+    cursor: pointer;
+}
+
+#role:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #1a73e8; /* Blue glow on focus like animated inputs */
+}
+
+/* Optional: Small arrow indicator */
+#role option {
+    padding: 10px;
+}
